@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package servicio_usuarios;
+
+import "google/protobuf/empty.proto";
+
+// Definición del mensaje para un usuario
+message Usuario {
+    string id = 1;
+    string nombre = 2;
+    string apellidos = 3;
+    string tipo = 4;
+    string nivel = 5;
+    string registro = 6;
+    string correo = 7;
+    int32 grado = 8;
+    string grupo = 9;
+    bool deudor = 10;
+    string fecha_registro = 11;
+}
+
+// Solicitud para obtener un usuario
+message GetUsuarioRequest {
+    string id = 1;
+}
+
+// Solicitud para listar usuarios
+message ListUsuariosRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+}
+
+// Respuesta al listar usuarios
+message ListUsuariosResponse {
+    repeated Usuario usuarios = 1;
+}
+
+// Solicitud para crear un usuario
+message CreateUsuarioRequest {
+    string nombre = 1;
+    string apellidos = 2;
+    string tipo = 3;
+    string nivel = 4;
+    string registro = 5;
+    string correo = 6;
+    int32 grado = 7;
+    string grupo = 8;
+    bool deudor = 9;
+    string fecha_registro = 10;
+}
+
+// Solicitud para actualizar un usuario
+message UpdateUsuarioRequest {
+    string id = 1;
+    string nombre = 2;
+    string apellidos = 3;
+    string tipo = 4;
+    string nivel = 5;
+    string registro = 6;
+    string correo = 7;
+    int32 grado = 8;
+    string grupo = 9;
+    bool deudor = 10;
+    string fecha_registro = 11;
+}
+
+// Definición del servicio de usuarios
+service UsuarioService {
+    // Método para obtener un usuario por su ID
+    rpc GetUsuario (GetUsuarioRequest) returns (Usuario);
+
+    // Método para listar usuarios
+    rpc ListUsuarios (ListUsuariosRequest) returns (ListUsuariosResponse);
+
+    // Método para crear un nuevo usuario
+    rpc CreateUsuario (CreateUsuarioRequest) returns (Usuario);
+
+    // Método para actualizar un usuario
+    rpc UpdateUsuario (UpdateUsuarioRequest) returns (Usuario);
+
+    // Método para eliminar un usuario
+    rpc DeleteUsuario (GetUsuarioRequest) returns (google.protobuf.Empty);
+}

@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+package servicio_reportes;
+
+import "google/protobuf/empty.proto";
+
+// Mensaje para un deudor
+message Deudor {
+    string registro = 1;
+    string nombre = 2;
+}
+
+// Mensaje para un material
+message MaterialReporte {
+    string nombre = 1;
+    int32 cantidad = 2;
+}
+
+// Mensaje para una penalización
+message Penalizacion {
+    string nombre = 1;
+    int32 cantidad = 2;
+}
+
+// Definición del mensaje para un reporte
+message Reporte {
+    string id = 1;
+    string identificador_reporte = 2;
+    string fecha_adeudo = 3;
+    repeated Deudor deudores = 4;
+    repeated MaterialReporte materiales = 5;
+    repeated Penalizacion penalizacion = 6;
+    int32 tiempo_transcurrido_dias = 7;
+}
+
+// Solicitud para obtener un reporte
+message GetReporteRequest {
+    string id = 1;
+}
+
+// Solicitud para listar reportes
+message ListReportesRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+}
+
+// Respuesta al listar reportes
+message ListReportesResponse {
+    repeated Reporte reportes = 1;
+}
+
+// Solicitud para crear un reporte
+message CreateReporteRequest {
+    string identificador_reporte = 1;
+    string fecha_adeudo = 2;
+    repeated Deudor deudores = 3;
+    repeated MaterialReporte materiales = 4;
+    repeated Penalizacion penalizacion = 5;
+    int32 tiempo_transcurrido_dias = 6;
+}
+
+// Solicitud para actualizar un reporte
+message UpdateReporteRequest {
+    string id = 1;
+    string identificador_reporte = 2;
+    string fecha_adeudo = 3;
+    repeated Deudor deudores = 4;
+    repeated MaterialReporte materiales = 5;
+    repeated Penalizacion penalizacion = 6;
+    int32 tiempo_transcurrido_dias = 7;
+}
+
+// Definición del servicio de reportes
+service ReporteService {
+    // Método para obtener un reporte por su identificador
+    rpc GetReporte (GetReporteRequest) returns (Reporte);
+
+    // Método para listar reportes
+    rpc ListReportes (ListReportesRequest) returns (ListReportesResponse);
+
+    // Método para crear un nuevo reporte
+    rpc CreateReporte (CreateReporteRequest) returns (Reporte);
+
+    // Método para actualizar un reporte
+    rpc UpdateReporte (UpdateReporteRequest) returns (Reporte);
+
+    // Método para eliminar un reporte
+    rpc DeleteReporte (GetReporteRequest) returns (google.protobuf.Empty);
+}

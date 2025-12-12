@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package inventario;
+
+import "google/protobuf/empty.proto";
+
+message Material {
+	string id = 1;
+	string nombre = 2;
+	string categoria = 3;
+	string descripcion = 4;
+	int32 cantidad = 5;
+	string unidad = 6;
+	bool numerado = 7;
+	repeated string numeros_serie = 8;
+	string ubicacion = 9;
+	double valor_aproximado_unitario = 10;
+	string estado = 11;
+	string fecha_actualizacion = 12;
+}
+
+message GetRequest {
+	string id = 1;
+}
+
+message ListRequest {
+	int32 page = 1;
+	int32 page_size = 2;
+}
+
+message ListMaterialsResponse {
+	repeated Material materials = 1;
+}
+
+message CreateMaterialRequest {
+	string nombre = 1;
+	string categoria = 2;
+	string descripcion = 3;
+	int32 cantidad = 4;
+	string unidad = 5;
+	bool numerado = 6;
+	repeated string numeros_serie = 7;
+	string ubicacion = 8;
+	double valor_aproximado_unitario = 9;
+	string estado = 10;
+	string fecha_actualizacion = 11;
+}
+
+message UpdateMaterialRequest {
+	string id = 1;
+	string nombre = 2;
+	string categoria = 3;
+	string descripcion = 4;
+	int32 cantidad = 5;
+	string unidad = 6;
+	bool numerado = 7;
+	repeated string numeros_serie = 8;
+	string ubicacion = 9;
+	double valor_aproximado_unitario = 10;
+	string estado = 11;
+	string fecha_actualizacion = 12;
+}
+
+service Inventario {
+	rpc GetMaterial(GetRequest) returns (Material);
+	rpc ListMaterials(ListRequest) returns (ListMaterialsResponse);
+	rpc CreateMaterial(CreateMaterialRequest) returns (Material);
+	rpc UpdateMaterial(UpdateMaterialRequest) returns (Material);
+	rpc DeleteMaterial(GetRequest) returns (google.protobuf.Empty);
+}
+

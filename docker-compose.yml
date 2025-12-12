@@ -1,0 +1,67 @@
+services:
+  servicio_vales:
+    build:
+      context: ./servicio_vales
+      dockerfile: ../Dockerfile
+    container_name: servicio_vales
+    ports:
+      - "3001:50051"
+    environment:
+      - MONGO_URI=mongodb://root:root@mongo:27017/CETI_ALMACEN?authSource=admin
+    depends_on:
+      - mongo
+
+  servicio_inventario:
+    build:
+      context: ./servicio_inventario
+      dockerfile: ../Dockerfile
+    container_name: servicio_inventario
+    ports:
+      - "3002:50051"
+    environment:
+      - MONGO_URI=mongodb://root:root@mongo:27017/CETI_ALMACEN?authSource=admin
+    depends_on:
+      - mongo
+
+  servicio_reportes:
+    build:
+      context: ./servicio_reportes
+      dockerfile: ../Dockerfile
+    container_name: servicio_reportes
+    ports:
+      - "3003:50051"
+    environment:
+      - MONGO_URI=mongodb://root:root@mongo:27017/CETI_ALMACEN?authSource=admin
+    depends_on:
+      - mongo
+
+  servicio_usuarios:
+    build:
+      context: ./servicio_usuarios
+      dockerfile: ../Dockerfile
+    container_name: servicio_usuarios
+    ports:
+      - "3004:50051"
+    environment:
+      - MONGO_URI=mongodb://root:root@mongo:27017/CETI_ALMACEN?authSource=admin
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:latest
+    container_name: ceti_almacen_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./servicio_vales/config/init-vales.js:/docker-entrypoint-initdb.d/init-vales.js:ro
+      - ./servicio_inventario/config/init-inventario.js:/docker-entrypoint-initdb.d/init-inventario.js:ro
+      - ./servicio_reportes/config/init-reportes.js:/docker-entrypoint-initdb.d/init-reportes.js:ro
+      - ./servicio_usuarios/config/init-usuarios.js:/docker-entrypoint-initdb.d/init-usuarios.js:ro
+    environment:
+      MONGO_INITDB_DATABASE: CETI_ALMACEN
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+
+volumes:
+  mongo_data:

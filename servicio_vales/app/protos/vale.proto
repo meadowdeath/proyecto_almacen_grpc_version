@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package servicio_vales;
+
+import "google/protobuf/empty.proto";
+
+// Mensaje para un material
+message Material {
+    string nombre = 1;
+    int32 cantidad = 2;
+    bool numerado = 3;
+    repeated string numeros_serie = 4;
+}
+
+// Mensaje para un alumno
+message Alumno {
+    string nombre = 1;
+    string carrera = 2;
+    string registro = 3;
+    int32 grado = 4;
+    string grupo = 5;
+}
+
+// Definición del mensaje para un vale
+message Vale {
+    string id = 1;
+    string identificador_vale = 2;
+    string fecha_prestamo = 3;
+    string hora_salida = 4;
+    string hora_regreso = 5;
+    repeated Material materiales = 6;
+    Alumno alumno = 7;
+    string profesor = 8;
+}
+
+// Solicitud para obtener un vale
+message GetValeRequest {
+    string id = 1;
+}
+
+// Solicitud para listar vales
+message ListValesRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+}
+
+// Respuesta al listar vales
+message ListValesResponse {
+    repeated Vale vales = 1;
+}
+
+// Solicitud para crear un vale
+message CreateValeRequest {
+    string identificador_vale = 1;
+    string fecha_prestamo = 2;
+    string hora_salida = 3;
+    string hora_regreso = 4;
+    repeated Material materiales = 5;
+    Alumno alumno = 6;
+    string profesor = 7;
+}
+
+// Solicitud para actualizar un vale
+message UpdateValeRequest {
+    string id = 1;
+    string identificador_vale = 2;
+    string fecha_prestamo = 3;
+    string hora_salida = 4;
+    string hora_regreso = 5;
+    repeated Material materiales = 6;
+    Alumno alumno = 7;
+    string profesor = 8;
+}
+
+// Definición del servicio de vales
+service ValeService {
+    // Método para obtener un vale por su ID
+    rpc GetVale (GetValeRequest) returns (Vale);
+
+    // Método para listar vales
+    rpc ListVales (ListValesRequest) returns (ListValesResponse);
+
+    // Método para crear un nuevo vale
+    rpc CreateVale (CreateValeRequest) returns (Vale);
+
+    // Método para actualizar un vale
+    rpc UpdateVale (UpdateValeRequest) returns (Vale);
+
+    // Método para eliminar un vale
+    rpc DeleteVale (GetValeRequest) returns (google.protobuf.Empty);
+}
